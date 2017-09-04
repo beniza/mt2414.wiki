@@ -1,20 +1,20 @@
-#Server Setup
+# Server Setup
 
 Reference Link:
 https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-14-04
 
-##Create a user:
+## Create a user:
 
 To create a new user, enter the below command in terminal:
 ```
 adduser amt
 ```
-###To provide sudo privilege:
+### To provide sudo privilege:
 ```
 gpasswd -a amt sudo
 ```
 
-##Update your local package index and then install the packages by typing:
+## Update your local package index and then install the packages by typing:
 ```
 sudo apt-get update
 sudo apt-get install python3-pip python3-dev nginx
@@ -23,28 +23,28 @@ sudo apt-get install postgresql
 sudo pip install virtualenv
 ```
 
-##Now, we can make a parent directory for our Flask project. Move into the directory after you create it:
+## Now, we can make a parent directory for our Flask project. Move into the directory after you create it:
 ```
 mkdir ~/<folder name>
 cd ~/<folder name>
 ```
 
-##Clone mt2414 repo to server:
+## Clone mt2414 repo to server:
 ```
 git clone https://github.com/friendsofagape/mt2414.git
 ```
 
-##Create virtual environment and acctivate it:
+## Create virtual environment and acctivate it:
 ```
 virtualenv -p /usr/bin/python3.5 venv3
 source venv3/bin/activate
 ```
 
-##Install application dependencies:
+## Install application dependencies:
 ```
 python setup.py develop
 ```
-##Create Postgress db
+## Create Postgress db
 ```
 sudo su postgres
 psql
@@ -53,15 +53,15 @@ This will open the Postgres prompt. Give the following command to create a new d
 ```
 postgres=# CREATE USER <username> WITH SUPERUSER PASSWORD '<password>'
 ```
-##In New Terminal:
+## In New Terminal:
 ```
 createdb <db name>
 ```
-##Run the below command to create the all the tables required in the folder where '.sql' file exists.
+## Run the below command to create the all the tables required in the folder where '.sql' file exists.
 ```
 psql -d mt2414 -f ./db.sql
 ```
-##Set Environment variables:
+## Set Environment variables:
 The next step is to set the Environment Variables. Edit the ~/.bashrc file and add the following commands to set the environment variables. You don't need to add the comments on the next k
 
 ```
@@ -75,9 +75,9 @@ export MT2414_POSTGRES_PASSWORD="<password>"        <!-- Enter the password of t
 export MT2414_POSTGRES_DATABASE="<db name>"         <!-- Enter the db name -->
 ```
 
-##Create new folder "mt2414conf" inside cloned folder to store config files for gunicorn and nginx:
+## Create new folder "mt2414conf" inside cloned folder to store config files for gunicorn and nginx:
 
-###Create gunicorn.service file
+### Create gunicorn.service file
 
 [Unit]
 Description=gunicorn daemon
@@ -97,7 +97,7 @@ ExecStart=/home/<user name>/mt2414/venv/bin/gunicorn --workers 3 --bind unix:/ho
 [Install]
 WantedBy=multi-user.target
 
-###Create nginx.conf file:
+### Create nginx.conf file:
 
 server {
     listen 443;
@@ -130,7 +130,7 @@ server {
     }
 }
 
-##Link gunicorn.service and nginx.conf:
+## Link gunicorn.service and nginx.conf:
 
 ln -s /home/<user name>/mt2414/mt2414conf/gunicorn.service /etc/systemd/system/gunicorn.service
 ln -s /home/<user name>/mt2414/mt2414conf/nginx.conf /etc/nginx/sites-available/api.stagingmt.bridgeconn.com
